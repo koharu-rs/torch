@@ -215,7 +215,9 @@ jobs:
         shell: bash
         run: |
           python -m pip install --upgrade pip
-          python -m pip install -r upstream/pytorch/requirements-build.txt
+          # From 4.5, CMake rejects clang-cl for C++ beside clang++ for HIP, as
+          # PyTorch compiles ROCm on Windows.
+          python -m pip install -r upstream/pytorch/requirements-build.txt 'cmake<4.5'
           if [[ "$RUNNER_OS" == Windows && "$BACKEND" == cpu ]]; then
             python -m pip install mkl-static==2024.2.0 mkl-include==2024.2.0 intel-openmp==2024.2.0
             python_root=$(cygpath -m "$(python -c 'import sys; print(sys.prefix)')")
