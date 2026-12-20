@@ -349,16 +349,11 @@ jobs:
             -DBLAS=Eigen \
             -DBUILD_BINARY=OFF \
             -DBUILD_FUNCTORCH=OFF \
-            -DBUILD_JNI=OFF \
-            -DBUILD_MOBILE_AUTOGRAD=OFF \
-            -DBUILD_MOBILE_BENCHMARK=OFF \
-            -DBUILD_MOBILE_TEST=OFF \
             -DBUILD_PYTHON=OFF \
             -DBUILD_SHARED_LIBS=ON \
             -DBUILD_STATIC_RUNTIME_BENCHMARK=OFF \
             -DBUILD_TEST=OFF \
             -DINSTALL_TEST=OFF \
-            -DUSE_COREML_DELEGATE=OFF \
             -DUSE_CUPTI_SO=OFF \
             -DUSE_CUDNN=OFF \
             -DUSE_CUFILE=OFF \
@@ -375,22 +370,18 @@ jobs:
             -DUSE_MSLK=OFF \
             -DUSE_NCCL=OFF \
             -DUSE_NNAPI=OFF \
-            -DUSE_NNPACK=OFF \
             -DUSE_NUMA=OFF \
             -DUSE_NUMPY=OFF \
             -DUSE_NVSHMEM=OFF \
             -DUSE_OBSERVERS=OFF \
             -DUSE_OPENCL=OFF \
             -DUSE_PROF=OFF \
-            -DUSE_PYTORCH_METAL=OFF \
-            -DUSE_PYTORCH_METAL_EXPORT=OFF \
             -DUSE_RELATIVE_PATHS=ON \
             -DUSE_ROCM_CK_GEMM=OFF \
             -DUSE_ROCM_CK_SDPA=OFF \
             -DUSE_ROCM_KERNEL_ASSERT=OFF \
             -DUSE_TENSORPIPE=OFF \
             -DUSE_VALGRIND=OFF \
-            -DUSE_VULKAN=OFF \
             -DUSE_XPU=OFF \
             "${platform_args[@]}" \
             "${backend_args[@]}"
