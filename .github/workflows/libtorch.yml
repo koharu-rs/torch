@@ -285,6 +285,18 @@ jobs:
                 export PYTORCH_ROCM_ARCH='gfx1010;gfx1011;gfx1012;gfx1030;gfx1031;gfx1032;gfx1033;gfx1034;gfx1035;gfx1036;gfx1100;gfx1101;gfx1102;gfx1103;gfx1150;gfx1151;gfx1152;gfx1153;gfx1200;gfx1201'
               fi
               printf 'PYTORCH_ROCM_ARCH=%s\n' "$PYTORCH_ROCM_ARCH" >> "$GITHUB_ENV"
+              # From 2.16, ROCm's radix select (pytorch#200328) takes clang
+              # minutes per target in the two files that use it, and clang
+              # compiles one file's targets one after another, so TensorTopK
+              # alone outlasted the job. Those two compile all their targets at
+              # once; every other file keeps its flags and its cache entry.
+              offload_jobs=$(( $(tr -cd ';' <<< "$PYTORCH_ROCM_ARCH" | wc -c) + 1 ))
+              printf '%s\n' \
+                'set_property(SOURCE' \
+                '  ${CMAKE_SOURCE_DIR}/aten/src/ATen/native/hip/Sorting.hip' \
+                '  ${CMAKE_SOURCE_DIR}/aten/src/ATen/native/hip/TensorTopK.hip' \
+                "  APPEND PROPERTY COMPILE_OPTIONS --offload-jobs=$offload_jobs)" \
+                >> upstream/pytorch/caffe2/CMakeLists.txt
               backend_args=(
                 -DUSE_CUDA=OFF
                 -DUSE_ROCM=ON
