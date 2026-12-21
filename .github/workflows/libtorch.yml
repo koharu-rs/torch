@@ -73,6 +73,10 @@ jobs:
       SCCACHE_GHA_ENABLED: 'true'
       SCCACHE_IDLE_TIMEOUT: '0'
       SCCACHE_IGNORE_SERVER_IO_ERROR: '1'
+      # TensorTopK.hip prints about 9 MB of loop-unroll warnings. A reply over
+      # the server's default 8 MiB frame fails to send, and the client then
+      # waits on the open connection forever.
+      SCCACHE_MAX_FRAME_LENGTH: '67108864'
       TARGET_TRIPLE: ${{ matrix.target }}
 
     steps:
